@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 浪姐7 · 舞台分数</title>
+    <style>
+        /* 全局圆润、柔和基调 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #fbc2eb 0%, #a6c1ee 100%);
+            font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* 主卡片 — 超级圆润 + 毛玻璃质感 */
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 64px;
+            padding: 48px 40px 52px;
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        /* 标题区域 */
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e9407a, #f2718a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-shadow: 0 8px 20px rgba(233, 64, 122, 0.25);
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #7a5a7a;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-top: 8px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* 舞台展示卡片 — 圆润没商量 */
+        .stage-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 28px 20px 24px;
+            margin: 20px 0 28px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6), 0 8px 24px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .stage-card.pop {
+            animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.92); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .stage-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #b289b2;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stage-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d1b2d;
+            line-height: 1.4;
+            min-height: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            padding: 0 4px;
+        }
+
+        /* 分数 — 巨大、圆润、闪闪发光 */
+        .score-wrapper {
+            margin: 18px 0 10px;
+        }
+
+        .score-number {
+            font-size: 5.8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            text-shadow: 0 8px 30px rgba(245, 87, 108, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .score-unit {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #c27ac2;
+            -webkit-text-fill-color: #c27ac2;
+            margin-left: 2px;
+        }
+
+        /* 按钮 — 超圆润果冻感 */
+        .btn-generate {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            padding: 18px 48px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 12px 30px -8px rgba(245, 87, 108, 0.45);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            width: 100%;
+            max-width: 320px;
+            margin: 12px auto 0;
+            display: inline-block;
+        }
+
+        .btn-generate:hover {
+            transform: scale(1.04) translateY(-3px);
+            box-shadow: 0 18px 40px -8px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-generate:active {
+            transform: scale(0.94) translateY(2px);
+            box-shadow: 0 6px 16px -4px rgba(245, 87, 108, 0.5);
+        }
+
+        /* 底部装饰小字 */
+        .footer-note {
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: #a07aa0;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 6px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+        }
+
+        /* 响应式，小屏更圆润 */
+        @media (max-width: 500px) {
+            .container {
+                padding: 32px 20px 36px;
+                border-radius: 44px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .stage-name {
+                font-size: 1.4rem;
+                min-height: 3.2rem;
+            }
+            .score-number {
+                font-size: 4.2rem;
+            }
+            .btn-generate {
+                padding: 14px 28px;
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>✨ 乘风破浪 · 第7季</h1>
+        <div class="subtitle">🎤 初舞台 295–520  ·  公演 780–960</div>
+    </div>
+
+    <!-- 显示舞台与分数 -->
+    <div class="stage-card" id="stageCard">
+        <div class="stage-label">🎯 今日舞台</div>
+        <div class="stage-name" id="stageName">点击下方按钮抽取</div>
+        <div class="score-wrapper">
+            <span class="score-number" id="scoreDisplay">—</span>
+            <span class="score-unit">分</span>
+        </div>
+    </div>
+
+    <!-- 生成按钮 -->
+    <button class="btn-generate" id="generateBtn">🎲 随机抽取 · 打分</button>
+
+    <div class="footer-note">⚡ 根据舞台类型自动切换分数区间</div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 浪姐7 全舞台列表 (最终修正版) ----------
+        const stageList = [
+            // 初舞台 (个人)
+            "萧蔷《一帘幽梦》", "李心洁《自由》", "范玮琪《如果的事》", "李小冉《我要我们在一起》",
+            "赵子琪《危险派对》", "徐洁儿《现在不跳舞要干嘛》", "温峥嵘《剪》", "乌兰图雅《站在草原望北京》",
+            "谢楠《逆光》", "王濛《我的眼睛就是尺》", "叶一茜《听海》", "者来女《高岭之花+刀剑如梦》",
+            "曾沛慈《一个人想着一个人》", "陶昕然《采莲》", "江语晨《最后一页》", "淡淡《Can't Escape》",
+            "唐艺昕《I'm not yours》", "阚清子《爱的代价》", "侯宇《赤伶+新定军山》", "庄法《Moonlight》",
+            "维妮娜《Tajin》", "陈凯琳《Me Too》", "代斯《IMMA GET IT》", "何宣林《Why Oh Why》",
+            "万千惠《暗香》", "孙怡《Why Why Why》", "张慧雯《跟着你到天边》", "徐梦洁《sugar》",
+            "张月《Interstellar》", "陈瑶《恋爱告急》", "黄灿灿《Say U Love Me》", "张艺上《爱丫爱丫》",
+            "安崎《花儿为什么这样红》",
+            // 一公 (队)
+            "张月队《霍元甲》", "李心洁队《雨爱》", "叶一茜队《城北的花》", "萧蔷队《彩虹的微笑》",
+            "李小冉队《心愿便利贴》", "曾沛慈队《一半一半》", "阚清子队《咏春》", "乌兰图雅队《Just Like Fire》",
+            "庄法队《大艺术家》", "孙怡队《此刻最好的都在身边》",
+            // 二公
+            "曾沛慈队《篇章》", "李小冉队《我会等》", "张月队《孤单北半球》", "庄法队《恋我痞》",
+            "乌兰图雅队《达拉崩吧》", "叶一茜队《亲亲》", "淡淡队《BONBON GIRLS》", "李心洁队《冷夜》",
+            // 三公
+            "曾沛慈队《第一次爱的人》", "张月队《凑热闹》", "安崎队《逆战》", "孙怡队《你曾是少年》",
+            "王濛队《惊鸿一面》", "萧蔷队《麦浪》",
+            // 四公
+            "李心洁队《DNA》", "王濛队《普通disco》", "曾沛慈队《Susan说》", "张月队《锁》",
+            "安崎队《潇洒小姐》", "唐艺昕队《胆小鬼》",
+            // 五公
+            "曾沛慈队《心引力》", "王濛队《那时雨》", "张月队《CAMERA READY》", "李小冉队《讨厌》",
+            "孙怡队《1987我不知会遇见你》",
+            // 五公双人秀
+            "曾沛慈&庄法《怎么说我不爱你》", "王濛&陈凯琳《独家记忆》", 
+            "张月&谢楠《猜不透》",   // ← 修正：张月 & 谢楠
+            "李小冉&李心洁《梦一场》", "孙怡&陈瑶《一直很安静》",
+            // 总决赛 (团)
+            "王濛团《远走高飞》", 
+            "曾沛慈团《Knockout》",   // 修正
+            "张月团《Hey Girl》",     // 修正
+            "孙怡团《天空中划过一道星光》"  // 修正
+        ];
+
+        const stageNameEl = document.getElementById('stageName');
+        const scoreDisplayEl = document.getElementById('scoreDisplay');
+        const stageCard = document.getElementById('stageCard');
+        const generateBtn = document.getElementById('generateBtn');
+
+        /**
+         * 判断是否为初舞台（不包含 "队"、"团"、"&"）
+         */
+        function isInitialStage(stageName) {
+            return !stageName.includes('队') && !stageName.includes('团') && !stageName.includes('&');
+        }
+
+        /**
+         * 生成分数：初舞台 295~520，其他 780~960
+         */
+        function getScoreForStage(stageName) {
+            if (isInitialStage(stageName)) {
+                return Math.floor(Math.random() * (520 - 295 + 1)) + 295;
+            } else {
+                return Math.floor(Math.random() * (960 - 780 + 1)) + 780;
+            }
+        }
+
+        // 随机选取舞台
+        function getRandomStage() {
+            const randomIndex = Math.floor(Math.random() * stageList.length);
+            return stageList[randomIndex];
+        }
+
+        // 更新界面
+        function updateDisplay() {
+            const stage = getRandomStage();
+            const score = getScoreForStage(stage);
+
+            stageNameEl.textContent = stage;
+            scoreDisplayEl.textContent = score;
+
+            // 触发弹出动画
+            stageCard.classList.remove('pop');
+            void stageCard.offsetWidth;
+            stageCard.classList.add('pop');
+        }
+
+        // 绑定按钮事件
+        generateBtn.addEventListener('click', updateDisplay);
+
+        // 页面加载时自动生成一次
+        window.addEventListener('DOMContentLoaded', updateDisplay);
+    })();
+</script>
+
+</body>
+</html>
